@@ -96,7 +96,6 @@ struct MediaClip {
     std::string name;
     std::string filePath;
     std::string fileID;
-    std::string sourceFormat;
     std::string sourceType;
     bool audioDisabled;
     bool videoDisabled;
@@ -154,7 +153,7 @@ struct Track {
 
     Track() : trackNumber(0), parentTrackNumber(0), isBus(false), mainSend(true), mute(false), solo(false), 
               armed(false), monitoring(false), pinned(false), showInMixer(true), 
-              showInArrange(true), automationLaneOpenState(false), automationMode(0), type(0), volume(1.0f), 
+              showInArrange(true), automationLaneOpenState(false), automationMode(0), volume(1.0f), 
               pan(0.0f), width(1.0f) {}
 };
 

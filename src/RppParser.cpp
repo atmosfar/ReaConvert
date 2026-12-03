@@ -364,7 +364,6 @@ MediaClip RppParser::ExtractClipData(
         std::string ext = "";
         size_t dot = hubClip.filePath.find_last_of('.');
         if (dot != std::string::npos) ext = hubClip.filePath.substr(dot + 1);
-        hubClip.sourceFormat = reaconv::GetSourceFormat(ext);
 
         if (GetMediaSourceType) {
           char typeBuf[128] = {0};
