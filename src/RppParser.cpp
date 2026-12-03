@@ -365,6 +365,35 @@ MediaClip RppParser::ExtractClipData(
         size_t dot = hubClip.filePath.find_last_of('.');
         if (dot != std::string::npos) ext = hubClip.filePath.substr(dot + 1);
         hubClip.sourceFormat = reaconv::GetSourceFormat(ext);
+
+        if (GetMediaSourceType) {
+          char typeBuf[128] = {0};
+          GetMediaSourceType(src, typeBuf, sizeof(typeBuf));
+          hubClip.sourceType = typeBuf;
+        }
+
+        if (hubClip.sourceType == "VIDEO" && GetMediaItemTake_Item &&
+            GetItemStateChunk) {
+          MediaItem* item = GetMediaItemTake_Item(take);
+          if (item) {
+            static char isbuf[1024 * 1024];
+            if (GetItemStateChunk(item, isbuf, sizeof(isbuf), false)) {
+              std::string chunk = isbuf;
+              size_t sourcePos = chunk.find("<SOURCE");
+              if (sourcePos != std::string::npos) {
+                size_t sourceEnd = chunk.find('>', sourcePos);
+                if (sourceEnd != std::string::npos) {
+                  std::string sourceChunk =
+                      chunk.substr(sourcePos, sourceEnd - sourcePos);
+                  hubClip.videoDisabled =
+                      sourceChunk.find("VIDEO_DISABLED") != std::string::npos;
+                  hubClip.audioDisabled =
+                      sourceChunk.find("AUDIO 0") != std::string::npos;
+                }
+              }
+            }
+          }
+        }
       }
     }
     ExtractTakeFXChain(take, hubClip.fxChain, sampleRate, envMode);

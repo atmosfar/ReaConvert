@@ -97,6 +97,9 @@ struct MediaClip {
     std::string filePath;
     std::string fileID;
     std::string sourceFormat;
+    std::string sourceType;
+    bool audioDisabled;
+    bool videoDisabled;
     long long startPositionSamples;
     long long endPositionSamples;
     long long sourceOffsetSamples;
@@ -109,7 +112,7 @@ struct MediaClip {
     ColorRGB color;
 
     MediaClip() : startPositionSamples(0), endPositionSamples(0), sourceOffsetSamples(0), 
-                  volume(1.0f), pan(0.0f), gain(1.0f), group(-1), mute(false), loop(true), fadeInDuration(0.0), 
+                  audioDisabled(false), videoDisabled(false), volume(1.0f), pan(0.0f), gain(1.0f), group(-1), mute(false), loop(true), fadeInDuration(0.0), 
                   fadeInShape(0), fadeOutDuration(0.0), fadeOutShape(0) {}
     
     // Fades (in seconds)
@@ -140,7 +143,6 @@ struct Track {
     bool showInArrange;
     bool automationLaneOpenState;
     int automationMode;
-    int type; // 0=default, 1=audio-only, 2=video-only
     float volume;
     float pan;
     float width;

@@ -389,8 +389,8 @@ void RppWriter::WriteTracks(const ProjectInfo& project, ProjectStateContext* gen
 
             std::string format = GetSourceFormat(clip.filePath.substr(clip.filePath.find_last_of('.') + 1));
             genstate->AddLine("      <SOURCE %s", format.c_str());
-            if (track.type == 1) genstate->AddLine("        VIDEO_DISABLED");
-            else if (track.type == 2) genstate->AddLine("        AUDIO 0");
+            if (clip.videoDisabled) genstate->AddLine("        VIDEO_DISABLED");
+            if (clip.audioDisabled) genstate->AddLine("        AUDIO 0");
             genstate->AddLine("        FILE \"%s\" 1", clip.filePath.c_str());
             genstate->AddLine("      >");
             genstate->AddLine("    >");
